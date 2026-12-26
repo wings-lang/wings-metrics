@@ -15,7 +15,7 @@ def snapshot():
         "queued_messages": 5, "completed_messages": 2**64 - 1, "failed_messages": 1,
         "rejected_messages": 3, "reactor_wake_writes": 2, "fault_reports_recorded": 1,
         "requests_active": 7, "requests_ready": 1, "requests_replied": 20, "requests_timed_out": 4,
-        "requests_cancelled": 2, "requests_failed": 1, "timers_pending": 6,
+        "requests_cancelled": 2, "requests_failed": 1, "timers_pending": 6, "host_io_inflight": 3,
         "allocator_requested_bytes": 1024, "allocator_usable_bytes": 1280, "allocator_slack_bytes": 256,
         "process_rss_bytes": 4096,
         "handlers": [{"actor": 'A"B', "handler": "foo\\bar\n", "samples": 3, "sum_ns": 3000, "max_ns": 2000}],
@@ -59,7 +59,7 @@ class ExportTests(unittest.TestCase):
             "wings_vm_reactor_wake_writes_total 2", "wings_vm_workers 4", "wings_vm_draining 0", "wings_vm_closed 1",
             "wings_vm_completed_messages_total 18446744073709551615", "wings_vm_rejected_messages_total 3",
             "wings_vm_requests_active 7", 'wings_vm_requests_completed_total{outcome="timed_out"} 4',
-            "wings_vm_timers_pending 6", "wings_vm_fault_reports_total 1", "wings_vm_process_rss_bytes 4096",
+            "wings_vm_timers_pending 6", "wings_vm_host_io_inflight 3", "wings_vm_fault_reports_total 1", "wings_vm_process_rss_bytes 4096",
             r'wings_vm_handler_execution_seconds_count{actor="A\"B",handler="foo\\bar\n"} 3',
             r'wings_vm_handler_execution_max_seconds{actor="A\"B",handler="foo\\bar\n"} 2e-6',
         ):

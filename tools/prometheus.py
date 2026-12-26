@@ -11,7 +11,7 @@ LOOPBACK = "127.0.0.1"
 MAX_BYTES = 4 * 1024 * 1024
 GAUGES = (
     "workers", "live_actors", "active_actors", "queued_messages", "requests_active",
-    "requests_ready", "timers_pending", "allocator_requested_bytes",
+    "requests_ready", "timers_pending", "host_io_inflight", "allocator_requested_bytes",
     "allocator_usable_bytes", "allocator_slack_bytes",
 )
 COUNTERS = ("reactor_wake_writes", "completed_messages", "failed_messages", "rejected_messages")
